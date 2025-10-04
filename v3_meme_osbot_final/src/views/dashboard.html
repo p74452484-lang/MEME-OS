@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>MemeOS Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100">
+  <div class="max-w-4xl mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-4">MemeOS Bot v3 — Dashboard</h1>
+    <div id="content">
+      <p class="mb-4">Connected accounts and scheduled campaigns will appear here.</p>
+      <div id="accounts" class="bg-gray-800 p-4 rounded-lg shadow"></div>
+      <div id="schedules" class="bg-gray-800 p-4 rounded-lg shadow mt-4"></div>
+    </div>
+  </div>
+  <script>
+    async function load() {
+      try {
+        const res = await fetch('/api/admin/accounts');
+        const data = await res.json();
+        document.getElementById('accounts').innerText = JSON.stringify(data, null, 2);
+      } catch(e) {
+        document.getElementById('accounts').innerText = 'Failed to load accounts: '+e;
+      }
+    }
+    load();
+  </script>
+</body>
+</html>

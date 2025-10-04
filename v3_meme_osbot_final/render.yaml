@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: meme-os-bot
+    env: node
+    region: oregon
+    plan: free
+    # Build from the repo root but install the v2 meme app dependencies
+    buildCommand: cd "v2 meme" && npm ci
+    # Start the app from the v2 meme folder
+    startCommand: cd "v2 meme" && npm start
+    # Small persistent disk for SQLite
+    disk: 1
+    autoDeploy: true
+    # Environment variables required by the app (set values in Render dashboard)
+    envVars:
+      - key: BOT_TOKEN
+        value: ""
+      - key: TWITTER_API_KEY
+        value: ""
+      - key: TWITTER_API_SECRET
+        value: ""
+      - key: TWITTER_CALLBACK
+        value: ""
+      - key: USE_WEBHOOK
+        value: "false"
+      - key: WEBHOOK_URL
+        value: ""
+      - key: ENCRYPTION_KEY
+        value: ""
+      - key: PORT
+        value: "3000"
